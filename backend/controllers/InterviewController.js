@@ -4,6 +4,7 @@ const Interview = require("../models/Interview");
 // START INTERVIEW
 exports.startInterview = async (req, res) => {
   try {
+    console.log("REQ.USER:", req.user);
     const { role, experienceLevel } = req.body;
 
     const prompt = `Generate one technical interview question for a ${experienceLevel} ${role} candidate. Return only the question.`;

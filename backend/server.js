@@ -12,8 +12,10 @@ app.use(cors());
 app.use(express.json());
 
 const interviewRoutes = require("./routes/interviewRoutes");
+const analyticsRoutes = require("./routes/analyticsRoutes");
 app.use("/api/interview", interviewRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/analytics", analyticsRoutes);
 
 app.get("/api/protected", authMiddleware, (req, res) => {
     res.json({ message: "Protected route accessed", user: req.user });
